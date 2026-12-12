@@ -35,7 +35,12 @@ h1,h2{font-size:min(11vw,7.4svh);margin:2svh 0}.action{margin-top:2.5svh}
 .bar{gap:9px;font-size:.75rem;letter-spacing:.03em;bottom:2%}
 section{display:block}article+article{border:0;border-top:1px solid #997749;margin-top:20px}
 }
-.shot:first-child{filter:brightness(.55)}@media(max-height:680px){h1{font-size:min(10vw,7svh)}} </style>
+.shot:first-child{filter:brightness(.55)}@media(max-height:680px){h1{font-size:min(10vw,7svh)}} #music{position:fixed;right:5%;top:4%;z-index:10;background:#060908ce}
+header{isolation:auto;z-index:auto;overflow:clip}
+header:after,.shot,#dust{z-index:0;pointer-events:none}
+header:after{z-index:1}#dust{z-index:2}.copy,.bar{z-index:3}nav{z-index:4}
+#listen{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);background:#efd29c;color:#211708;border-radius:40px;font:15px Arial;padding:14px 23px;white-space:nowrap;z-index:5}
+</style>
 <header>
 <img class="shot active" src="palace.jpg" alt=""><img class="shot" src="silk.jpg" alt=""><img class="shot" src="couple.jpg" alt="">
 <canvas id="dust"></canvas>
@@ -45,7 +50,7 @@ section{display:block}article+article{border:0;border-top:1px solid #997749;marg
 <div class="copy" hidden><small>The Nikah of</small><h1>Mohammed<br>Farhan Khan<i>&amp;</i>Daniya Tasneem</h1><time datetime="2027-01-09">9 January 2027</time>
 <a class="action" href="#celebrations">View celebrations</a></div>
 <div class="copy center" hidden><small>Saturday · 9 January 2027</small><h2 style="font-size:clamp(30px,5vw,75px)">Masjid-e-Eidgah Bilal</h2><small>Nikah ✦ Walima follows at</small><h2 style="font-size:clamp(30px,5vw,75px)">St. Thomas Parish Hall</h2></div>
-<div class="bar"><button id="toggle" aria-label="Pause trailer">Ⅱ</button><span id="clock">0:00</span><input type="range" aria-label="Trailer position" min="0" max="18" step=".1" value="0"><span>0:18</span><button id="skip">Skip intro</button></div>
+<button id="listen" hidden>♫ Play trailer with music</button><div class="bar"><button id="toggle" aria-label="Pause trailer">Ⅱ</button><span id="clock">0:00</span><input type="range" aria-label="Trailer position" min="0" max="18" step=".1" value="0"><span>0:18</span><button id="skip">Skip intro</button></div>
 </header>
 <main id="celebrations"><small>Saturday · 9 January 2027</small><h2>Our celebrations</h2>
 <p>Together with our families, we invite you to celebrate our Nikah and Walima.</p>
@@ -53,7 +58,7 @@ section{display:block}article+article{border:0;border-top:1px solid #997749;marg
 <p>Please keep us in your duas.</p></main>
 <script>
 const cards=document.querySelectorAll('.copy'),images=document.querySelectorAll('.shot'),slider=document.querySelector('input'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-let t=matchMedia('(prefers-reduced-motion: reduce)').matches?18:0,running=t===0,last=performance.now(),scene=-1;
+let t=matchMedia('(prefers-reduced-motion: reduce)').matches?18:0,running=false,last=performance.now(),scene=-1;
 function resize(){canvas.width=canvas.clientWidth;canvas.height=canvas.clientHeight}
 resize();addEventListener('resize',resize);
 function render(){
@@ -82,38 +87,56 @@ function tick(now){
  if(running){t=Math.min(18,t+Math.min(.1,(now-last)/1000));if(t===18)running=false;render()}
  last=now;requestAnimationFrame(tick)
 }
-function replay(){t=0;running=true;if(!started)play();render()}
+function replay(){t=0;running=true;if(!started&&wanted)play();render()}
 toggle.onclick=()=>{if(t===18)return replay();running=!running;if(running&&!started)play();render()};
-skip.onclick=()=>{if(t===18)return replay();t=18;running=false;render()};
-slider.oninput=()=>{t=+slider.value;if(t===18)running=false;render()};
+skip.onclick=()=>{begin();if(t===18)return replay();t=18;running=false;render()};
+slider.oninput=()=>{begin();t=+slider.value;if(t===18)running=false;render()};
 render();requestAnimationFrame(tick)
 </script>
 <footer style="max-width:440px;margin:auto;padding:0 16px 50px">
 <iframe id="song" height="224" title="Wedding song on YouTube" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/HbHpNpIGI7Q?enablejsapi=1&amp;autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist=HbHpNpIGI7Q"></iframe>
 <a href="https://www.youtube.com/watch?v=HbHpNpIGI7Q" target="_blank" rel="noopener">Listen on YouTube</a>
 </footer>
+<audio id="backup" preload="auto" loop src="instrumental.mp3"></audio>
 <script>
-const button=document.querySelector('#music'),label=button.querySelector('span'),frame=document.querySelector('#song');
-let player,playing=false,started=false,failed=false;
-function fallback(){failed=true;label.textContent='Open song'}
-function play(){
- if(player?.playVideo && !failed){player.unMute();player.playVideo()}
+const button=document.querySelector('#music'),label=button.querySelector('span'),backup=document.querySelector('#backup'),listen=document.querySelector('#listen');
+let player,playing=false,started=false,failed=false,wanted=true,begun=t===18,requested=false;
+backup.volume=.38;
+function begin(){listen.hidden=true;if(!begun){begun=true;running=true;render()}}
+function update(){
+ label.textContent=playing?'Pause music':!backup.paused?'Pause instrumental':'Play music';
 }
+function instrumental(){
+ if(wanted&&!playing)backup.play().catch(()=>{if(!playing)label.textContent='Play music'});
+}
+backup.onplaying=()=>{if(!wanted||playing){backup.pause();return}started=true;begin();update()};
+backup.onpause=update;
+function fallback(){failed=true;playing=false;if(wanted)instrumental();update()}
+function attempt(){if(player&&!failed&&wanted){player.setVolume(45);player.unMute();player.playVideo()}}
+function play(){requested=true;wanted=true;begin();instrumental();attempt()}
+function pauseMusic(){wanted=false;playing=false;backup.pause();player?.pauseVideo();update()}
 window.onYouTubeIframeAPIReady=()=>{
  new YT.Player('song',{events:{
- onReady(e){player=e.target;if(!started)play()},
+ onReady(e){player=e.target;if(wanted)attempt();else player.pauseVideo()},
  onStateChange(e){
- if(e.data===1){started=playing=true;label.textContent='Pause music'}
- if(e.data===2||e.data===0){playing=false;label.textContent='Play music'}
+ if(e.data===1){
+ if(!wanted){e.target.pauseVideo();return}
+ playing=started=true;backup.pause();begin();update()
+ }
+ if(e.data===2||e.data===0){playing=false;update()}
  },
+ onAutoplayBlocked(){if(requested)instrumental();else if(!begun)listen.hidden=false},
  onError:fallback
  }})
 };
-button.onclick=()=>{
- if(failed||!player){frame.scrollIntoView({block:'center'});return}
- if(playing)player.pauseVideo();
- else {play();setTimeout(()=>{if(!playing)frame.scrollIntoView({block:'center'})},2000)}
-};
-document.querySelector('.action').addEventListener('click',()=>{if(!started)play()});
+button.onclick=()=>{if(playing||!backup.paused)pauseMusic();else play()};
+listen.onclick=play;
+setTimeout(()=>{if(!begun)listen.hidden=false},700);
+setTimeout(()=>{if(!begun)begin()},3800);
+setTimeout(()=>{if(!player&&!playing&&wanted)instrumental()},4500);
+document.querySelector('header').addEventListener('click',e=>{
+ if(!started&&wanted&&!e.target.closest('button,input'))play()
+});
+document.querySelector('footer a').onclick=pauseMusic;
 </script>
 <script async src="https://www.youtube.com/iframe_api" onerror="fallback()"></script></html>
