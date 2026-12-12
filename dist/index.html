@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aaliya & Zayaan | Our Nikah</title>
+<title>Mohammed Farhan Khan & Daniya Tasneem | Our Nikah</title>
 <style>
 @font-face{font-family:Garden;src:url(type.ttf)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;text-align:center;color:#552c29;background:#fff5e4;font:1.28rem Garden,Georgia,serif}
@@ -22,29 +22,40 @@ main{padding:90px 5%}h2{font-size:clamp(44px,6vw,80px)}p{max-width:510px;margin:
 section{display:flex;justify-content:center;margin:55px auto}article{padding:15px 6vw}article+article{border-left:1px solid #c49860}h3{font-size:2.3rem;margin:0 0 16px;font-weight:400;color:#752e36}article a{text-underline-offset:5px;font-size:1.1rem}
 @media(max-aspect-ratio:1/1){header{background-size:135% 100%}h1{font-size:min(18vw,11svh)}small{font-size:.77rem;letter-spacing:.18em}[lang=ar]{font-size:6vw}button{top:12px;right:12px}section{display:block}article+article{border:0;border-top:1px solid #c49860;margin-top:35px;padding-top:35px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+h1{font-size:min(9svh,6.9vw);line-height:1.02;letter-spacing:-.035em}
+i{margin:.18em 0}
+header p{margin:0;width:52%;font-size:clamp(18px,2.6svh,26px)}
+dialog{width:min(90vw,580px);background:#fff5e4;border:1px solid #bc9153;padding:18px;color:inherit}
+dialog::backdrop{background:#22120faa}
+dialog button{position:static;margin:18px auto 0}
+iframe{width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
+@media(max-aspect-ratio:1/1){h1{font-size:min(10vw,8svh)}header p{width:62%}}
 </style>
-<audio loop src="song.mp3" id="song"></audio>
 <button id="music"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4L21 2V17a4 3 0 1 1-2-2.6V7L11 8.5V19a4 3 0 1 1-2-2.6Z"/></svg><span>Play music</span></button>
 <header>
 <div lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <small>The Nikah of</small>
-<h1>Aaliya <i>&amp;</i> Zayaan</h1>
-<time datetime="2027-02-14">14 February 2027</time>
-<small class="city">Hyderabad, India</small>
+<h1>Mohammed<br>Farhan Khan <i>&amp;</i> Daniya Tasneem</h1>
+<p>Together with our families, we invite you to celebrate our Nikah.</p>
 <a class="action" href="#celebrations">View celebrations</a>
 </header>
 <main id="celebrations">
-<h2>Our celebrations</h2>
-<p>With the blessings of Allah and the love of our families, we invite you to join us as we begin our married life together.</p>
-<section>
-<article><h3>Nikah</h3><small>Sunday, 14 February 2027</small><p>4.30 pm IST<br>Chowmahalla Palace<br>Khilwat, Hyderabad</p><a href="https://maps.google.com/?q=Chowmahalla+Palace+Hyderabad" target="_blank" rel="noopener">View on map</a></article>
-<article><h3>Walima</h3><small>Monday, 15 February 2027</small><p>7.00 pm IST<br>Taj Falaknuma Palace<br>Engine Bowli, Hyderabad</p><a href="https://maps.google.com/?q=Taj+Falaknuma+Palace+Hyderabad" target="_blank" rel="noopener">View on map</a></article>
-</section>
+<h2>Nikah &amp; Walima</h2>
+<p>We’ll share the dates, times and venues here soon.</p>
 <p>✧<br>Please keep us in your duas.</p>
 </main>
+<dialog aria-label="Wedding song">
+<iframe title="Wedding song on YouTube" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<a href="https://www.youtube.com/watch?v=HbHpNpIGI7Q" target="_blank" rel="noopener">Listen on YouTube</a>
+<form method="dialog"><button>Close</button></form>
+</dialog>
 <script>
-const track=document.querySelector('audio'),btn=document.querySelector('button'),label=btn.querySelector('span');
-btn.onclick=async()=>{if(track.paused){try{await track.play()}catch{label.textContent='Retry music'}}else track.pause()};
-track.onplay=()=>label.textContent='Pause music';
-track.onpause=()=>label.textContent='Play music';
+const player=document.querySelector('dialog'), video=player.querySelector('iframe');
+document.querySelector('#music').onclick=()=>{
+ player.showModal();
+ video.src='https://www.youtube.com/embed/HbHpNpIGI7Q?autoplay=1&playsinline=1';
+};
+player.onclose=()=>video.removeAttribute('src');
+player.querySelector('a').onclick=()=>player.close();
 </script></html>
