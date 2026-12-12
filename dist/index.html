@@ -1,54 +1,93 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mohammed Farhan Khan & Daniya Tasneem | Our Nikah</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammed Farhan Khan & Daniya Tasneem | A Wedding Film</title>
 <style>
-@font-face{font-family:Garden;src:url(type.ttf)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;text-align:center;color:#552c29;background:#fff5e4;font:1.28rem Garden,Georgia,serif}
-header{height:100svh;min-height:600px;background:url(garden.jpg) center/100% 100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12svh}
-button,a{cursor:pointer;color:inherit}
-button{position:fixed;right:3%;top:4%;z-index:3;border:1px solid #bc9153;border-radius:40px;padding:10px 19px;background:#fff6e3;box-shadow:0 3px 12px #46281122;font:600 1rem Garden,serif;display:flex;align-items:center;gap:9px}
-svg{width:19px;height:19px}
-[lang=ar]{font:clamp(24px,4svh,46px) serif;color:#80552c;margin-bottom:4svh}
-small{display:block;font: .86rem Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}
-h1,h2{font-weight:400;color:#752e36;margin:0}
-h1{font-size:min(13svh,12vw);line-height:.92;margin:2.4svh 0 4svh;letter-spacing:-.045em}
-i{display:flex;align-items:center;justify-content:center;gap:18px;color:#a87434;font:italic .46em Georgia}
-i:before,i:after{content:'';width:1.6em;height:1px;background:#b48750}
-time{font-size:clamp(22px,3.6svh,38px);letter-spacing:.055em}
-.city{margin-top:1.3svh}
-.action{background:#752e36;color:#fff6dc;position:absolute;bottom:9%;text-decoration:none;padding:14px 30px;border-radius:40px;font-size:1.1rem;outline:1px solid #d2ae75;outline-offset:-5px}
-.action:hover,button:hover{filter:brightness(1.12)}
-main{padding:90px 5%}h2{font-size:clamp(44px,6vw,80px)}p{max-width:510px;margin:20px auto;line-height:1.5}
-section{display:flex;justify-content:center;margin:55px auto}article{padding:15px 6vw}article+article{border-left:1px solid #c49860}h3{font-size:2.3rem;margin:0 0 16px;font-weight:400;color:#752e36}article a{text-underline-offset:5px;font-size:1.1rem}
-@media(max-aspect-ratio:1/1){header{background-size:135% 100%}h1{font-size:min(18vw,11svh)}small{font-size:.77rem;letter-spacing:.18em}[lang=ar]{font-size:6vw}button{top:12px;right:12px}section{display:block}article+article{border:0;border-top:1px solid #c49860;margin-top:35px;padding-top:35px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-h1{font-size:min(9svh,6.9vw);line-height:1.02;letter-spacing:-.035em}
-i{margin:.18em 0}
-header p{margin:0;width:52%;font-size:clamp(18px,2.6svh,26px)}
-dialog{width:min(90vw,580px);background:#fff5e4;border:1px solid #bc9153;padding:18px;color:inherit}
-dialog::backdrop{background:#22120faa}
-dialog button{position:static;margin:18px auto 0}
-iframe{width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
-@media(max-aspect-ratio:1/1){h1{font-size:min(10vw,8svh)}header p{width:62%}}
-</style>
-<button id="music"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4L21 2V17a4 3 0 1 1-2-2.6V7L11 8.5V19a4 3 0 1 1-2-2.6Z"/></svg><span>Play music</span></button>
+@font-face{font-family:film;src:url(type.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#080a0a;color:#fff3d9;text-align:center;font:1.4rem film,Georgia,serif}
+header{height:100svh;min-height:570px;position:relative;isolation:isolate;overflow:hidden}
+.shot,header:after,#dust{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.shot{opacity:0;transition:opacity 1s}.active{opacity:1}
+header:after{content:'';z-index:-2;background:linear-gradient(90deg,#030808aa,transparent 72%),linear-gradient(#030606aa,transparent 21%,transparent 68%,#030606ef)}
+#dust{z-index:-1}
+nav,.bar{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between}
+nav{top:4%}nav b{font:2rem film;letter-spacing:.06em;color:#f1ce8c}
+button,a{color:inherit;cursor:pointer}button{background:none;border:none;padding:12px;font:inherit}
+#music,.action{border:1px solid #e4c68b88;border-radius:50px;padding:12px 22px;font: .9rem Arial;background:#08080844}
+#music:before{content:'♫';margin-right:10px;color:#f4cd88}
+.copy{position:absolute;left:4%;width:51%;top:49%;transform:translateY(-50%);text-shadow:0 2px 24px #000}
+.center{left:5%;width:90%}
+small,.action,.bar{font: .8rem Arial;text-transform:uppercase;letter-spacing:.24em;color:#ebc786}
+h1,h2{font:normal min(6.2vw,10svh)/.99 film;margin:3svh 0;letter-spacing:-.035em}
+i{font:italic .52em Georgia;display:flex;gap:16px;align-items:center;justify-content:center;color:#eaca92;margin:.18em}
+i:before,i:after{content:'';width:1.6em;height:1px;background:#cbac6a99}
+time{letter-spacing:.1em;font-size:clamp(18px,2vw,32px)}
+.action{display:table;text-decoration:none;margin:4svh auto 0;background:#efd29c;color:#211708;text-shadow:none;letter-spacing:.14em;padding:15px 25px}
+.bar{bottom:4%;gap:18px;letter-spacing:.1em;color:#fff3dc}
+.bar button{padding:12px 0;letter-spacing:inherit;text-transform:uppercase}
+#toggle{font-size:18px;width:28px}
+input{flex:1;min-width:30px;height:3px;accent-color:#eac68a;cursor:pointer}
+main{padding:10vh 5%}section{display:flex;justify-content:center;margin:55px auto}article{padding:20px 6vw}article+article{border-left:1px solid #ab8657}h3{font:2.7rem film;margin:0 0 15px;color:#ebc786}
+iframe{border:0;width:100%}footer a{font-size:1rem}
+@media(max-aspect-ratio:1/1){
+.shot{object-position:82% center}.shot:first-child{object-position:center}
+header:after{background:linear-gradient(#0009,transparent 22%,#05070733 35%,#050707ed 76%,#050707)}
+.copy{width:96%;left:2%;top:61%}.center{top:49%}
+h1,h2{font-size:min(11vw,7.4svh);margin:2svh 0}.action{margin-top:2.5svh}
+.bar{gap:9px;font-size:.75rem;letter-spacing:.03em;bottom:2%}
+section{display:block}article+article{border:0;border-top:1px solid #997749;margin-top:20px}
+}
+.shot:first-child{filter:brightness(.55)}@media(max-height:680px){h1{font-size:min(10vw,7svh)}} </style>
 <header>
-<div lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-<small>The Nikah of</small>
-<h1>Mohammed<br>Farhan Khan <i>&amp;</i> Daniya Tasneem</h1>
-<time datetime="2027-01-09">9 January 2027</time>
-<a class="action" href="#celebrations">View celebrations</a>
+<img class="shot active" src="palace.jpg" alt=""><img class="shot" src="silk.jpg" alt=""><img class="shot" src="couple.jpg" alt="">
+<canvas id="dust"></canvas>
+<nav><b>F & D</b><button id="music"><span>Play music</span></button></nav>
+<div class="copy center"><div lang="ar" dir="rtl" style="font-size:1.4em">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h2>In the name of Allah</h2><small>The Most Gracious, the Most Merciful</small></div>
+<div class="copy" hidden><small>9 January 2027</small><h2>Two families.<br>One promise.</h2></div>
+<div class="copy" hidden><small>The Nikah of</small><h1>Mohammed<br>Farhan Khan<i>&amp;</i>Daniya Tasneem</h1><time datetime="2027-01-09">9 January 2027</time>
+<a class="action" href="#celebrations">View celebrations</a></div>
+<div class="copy center" hidden><small>Saturday · 9 January 2027</small><h2 style="font-size:clamp(30px,5vw,75px)">Masjid-e-Eidgah Bilal</h2><small>Nikah ✦ Walima follows at</small><h2 style="font-size:clamp(30px,5vw,75px)">St. Thomas Parish Hall</h2></div>
+<div class="bar"><button id="toggle" aria-label="Pause trailer">Ⅱ</button><span id="clock">0:00</span><input type="range" aria-label="Trailer position" min="0" max="18" step=".1" value="0"><span>0:18</span><button id="skip">Skip intro</button></div>
 </header>
-<main id="celebrations">
-<h2>Nikah &amp; Walima</h2>
-<p>Together with our families, we invite you to celebrate with us on Saturday, 9 January 2027.</p>
-<section>
-<article><h3>Nikah</h3>Masjid-e-Eidgah Bilal</article>
-<article><h3>Walima</h3>St. Thomas Parish Hall</article>
-</section>
-<p>✧<br>Please keep us in your duas.</p>
-</main>
+<main id="celebrations"><small>Saturday · 9 January 2027</small><h2>Our celebrations</h2>
+<p>Together with our families, we invite you to celebrate our Nikah and Walima.</p>
+<section><article><h3>Nikah</h3>Masjid-e-Eidgah Bilal</article><article><h3>Walima</h3>St. Thomas Parish Hall</article></section>
+<p>Please keep us in your duas.</p></main>
+<script>
+const cards=document.querySelectorAll('.copy'),images=document.querySelectorAll('.shot'),slider=document.querySelector('input'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+let t=matchMedia('(prefers-reduced-motion: reduce)').matches?18:0,running=t===0,last=performance.now(),scene=-1;
+function resize(){canvas.width=canvas.clientWidth;canvas.height=canvas.clientHeight}
+resize();addEventListener('resize',resize);
+function render(){
+ const n=t<4?0:t<7?1:t<12?2:t<17?3:2;
+ if(n!==scene){
+ scene=n;
+ cards.forEach((c,j)=>{c.hidden=j!==n});
+ images.forEach((img,j)=>img.classList.toggle('active',j===n%3));
+ }
+ const age=t-(t>=17?17:[0,4,7,12][n]);
+ cards[n].style.opacity=Math.min(1,.2+age*1.4);
+ cards[n].style.translate='0 '+Math.max(0,12-14*age)+'px';
+ slider.value=t;
+ clock.textContent='0:'+String(Math.floor(t)).padStart(2,'0');
+ toggle.textContent=running?'Ⅱ':t===18?'↻':'▶';
+ toggle.ariaLabel=running?'Pause trailer':t===18?'Replay trailer':'Resume trailer';
+ skip.textContent=t===18?'Replay':'Skip intro';
+ let w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#ffcc72';
+ for(let j=1;j<78;j++){
+ ctx.globalAlpha=.3+.27*Math.sin(j+t*1.6);
+ ctx.beginPath();ctx.arc((j*317%w)+14*Math.sin(j+t),h-((j*179+t*(10+j%18))%h),.5+j%5*.32,0,7);ctx.fill()
+ }
+}
+function tick(now){
+ if(running){t=Math.min(18,t+Math.min(.1,(now-last)/1000));if(t===18)running=false;render()}
+ last=now;requestAnimationFrame(tick)
+}
+function replay(){t=0;running=true;if(!started)play();render()}
+toggle.onclick=()=>{if(t===18)return replay();running=!running;if(running&&!started)play();render()};
+skip.onclick=()=>{if(t===18)return replay();t=18;running=false;render()};
+slider.oninput=()=>{t=+slider.value;if(t===18)running=false;render()};
+render();requestAnimationFrame(tick)
+</script>
 <footer style="max-width:440px;margin:auto;padding:0 16px 50px">
 <iframe id="song" height="224" title="Wedding song on YouTube" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/HbHpNpIGI7Q?enablejsapi=1&amp;autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist=HbHpNpIGI7Q"></iframe>
 <a href="https://www.youtube.com/watch?v=HbHpNpIGI7Q" target="_blank" rel="noopener">Listen on YouTube</a>
