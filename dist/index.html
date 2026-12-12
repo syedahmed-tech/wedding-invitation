@@ -37,25 +37,44 @@ iframe{width:100%;aspect-ratio:16/9;border:0;margin-bottom:12px}
 <div lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <small>The Nikah of</small>
 <h1>Mohammed<br>Farhan Khan <i>&amp;</i> Daniya Tasneem</h1>
-<p>Together with our families, we invite you to celebrate our Nikah.</p>
+<time datetime="2027-01-09">9 January 2027</time>
 <a class="action" href="#celebrations">View celebrations</a>
 </header>
 <main id="celebrations">
 <h2>Nikah &amp; Walima</h2>
-<p>We’ll share the dates, times and venues here soon.</p>
+<p>Together with our families, we invite you to celebrate with us on Saturday, 9 January 2027.</p>
+<section>
+<article><h3>Nikah</h3>Masjid-e-Eidgah Bilal</article>
+<article><h3>Walima</h3>St. Thomas Parish Hall</article>
+</section>
 <p>✧<br>Please keep us in your duas.</p>
 </main>
-<dialog aria-label="Wedding song">
-<iframe title="Wedding song on YouTube" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<footer style="max-width:440px;margin:auto;padding:0 16px 50px">
+<iframe id="song" height="224" title="Wedding song on YouTube" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/HbHpNpIGI7Q?enablejsapi=1&amp;autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist=HbHpNpIGI7Q"></iframe>
 <a href="https://www.youtube.com/watch?v=HbHpNpIGI7Q" target="_blank" rel="noopener">Listen on YouTube</a>
-<form method="dialog"><button>Close</button></form>
-</dialog>
+</footer>
 <script>
-const player=document.querySelector('dialog'), video=player.querySelector('iframe');
-document.querySelector('#music').onclick=()=>{
- player.showModal();
- video.src='https://www.youtube.com/embed/HbHpNpIGI7Q?autoplay=1&playsinline=1';
+const button=document.querySelector('#music'),label=button.querySelector('span'),frame=document.querySelector('#song');
+let player,playing=false,started=false,failed=false;
+function fallback(){failed=true;label.textContent='Open song'}
+function play(){
+ if(player?.playVideo && !failed){player.unMute();player.playVideo()}
+}
+window.onYouTubeIframeAPIReady=()=>{
+ new YT.Player('song',{events:{
+ onReady(e){player=e.target;if(!started)play()},
+ onStateChange(e){
+ if(e.data===1){started=playing=true;label.textContent='Pause music'}
+ if(e.data===2||e.data===0){playing=false;label.textContent='Play music'}
+ },
+ onError:fallback
+ }})
 };
-player.onclose=()=>video.removeAttribute('src');
-player.querySelector('a').onclick=()=>player.close();
-</script></html>
+button.onclick=()=>{
+ if(failed||!player){frame.scrollIntoView({block:'center'});return}
+ if(playing)player.pauseVideo();
+ else {play();setTimeout(()=>{if(!playing)frame.scrollIntoView({block:'center'})},2000)}
+};
+document.querySelector('.action').addEventListener('click',()=>{if(!started)play()});
+</script>
+<script async src="https://www.youtube.com/iframe_api" onerror="fallback()"></script></html>
